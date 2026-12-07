@@ -3,34 +3,51 @@ module.exports = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./data/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        accent: "#00ff41",
-        "accent-dim": "#00cc33",
-        terminal: {
-          bg: "#0a0e0d",
-          card: "rgba(0, 255, 65, 0.03)",
-          border: "rgba(0, 255, 65, 0.15)",
+        sentinel: {
+          bg: "#090D0C",
+          surface: "#101715",
+          "surface-2": "#151F1B",
+          green: "#064F3B",
+          emerald: "#16A078",
+          lime: "#B7F36B",
+          text: "#E9F1EC",
+          muted: "#8C9B91",
+          dim: "#5C6B62",
+          border: "#26332C",
+          "border-subtle": "#1A241F",
         },
       },
       fontFamily: {
-        mono: ['JetBrains Mono', 'monospace'],
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      letterSpacing: {
+        tightest: '-0.04em',
+        widest: '0.16em',
       },
       animation: {
-        'glow': 'glow 2s ease-in-out infinite',
-        'blink': 'blink 1s step-end infinite',
-        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+        blink: 'blink 1s step-end infinite',
+        'pulse-slow': 'pulseSlow 3s ease-in-out infinite',
+      },
+      keyframes: {
+        blink: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0' },
+        },
+        pulseSlow: {
+          '0%, 100%': { opacity: '0.45' },
+          '50%': { opacity: '1' },
+        },
       },
     },
     container: {
       center: true,
-      padding: "2rem",
+      padding: "1.5rem",
     },
   },
   plugins: [],

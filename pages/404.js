@@ -1,26 +1,36 @@
-import Head from "next/head";
-import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPersonRunning } from "@fortawesome/free-solid-svg-icons";
+import React from 'react';
+import Head from 'next/head';
+import Link from 'next/link';
 
 export default function Custom404() {
-    return (
-        <>
-            <Head>
-                <title>Not Found</title>
-            </Head>
-            <div className="flex flex-col min-h-screen min-w-full">
-                <div className="flex flex-grow justify-center items-center">
-                    <h1 className="text-4xl md:text-6xl pr-3 mr-4 border-r-2">404</h1>
-                    <div className="flex flex-col">
-                        <h1 className="text-lg md:text-2xl">Halamannya gaada brok</h1>
-                        <Link className="text-sm md:text-lg hover:text-[#eba0ac] hover:underline hover:cursor-pointer text-[#c6c6c6]" href="/">
-                        <FontAwesomeIcon className="md:text-xl me-1" icon={faPersonRunning} fontSize={16} />
-                            Home
-                        </Link>
-                    </div>
-                </div>
-            </div>
-        </>
-    );
+  return (
+    <>
+      <Head>
+        <title>404 — Route Not Found | Yamamo Juan</title>
+      </Head>
+
+      <div className="min-h-[82vh] flex flex-col items-center justify-center px-5 py-20 sentinel-grid">
+        <div className="max-w-md w-full sentinel-panel corner-ticks p-7 bg-sentinel-surface">
+          <div className="font-mono text-[11px] tracking-widest text-sentinel-emerald uppercase mb-3">
+            ERR // ROUTE_NOT_FOUND
+          </div>
+          <div className="flex items-baseline gap-4 mb-4">
+            <h1 className="font-mono text-4xl sm:text-5xl font-bold text-sentinel-text">
+              404
+            </h1>
+            <p className="text-sm text-sentinel-muted">
+              The requested path does not exist in this workspace.
+            </p>
+          </div>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-sentinel-lime hover:text-sentinel-text border border-sentinel-border px-4 py-2.5 bg-sentinel-surface-2 transition-colors"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Return Home</span>
+          </Link>
+        </div>
+      </div>
+    </>
+  );
 }

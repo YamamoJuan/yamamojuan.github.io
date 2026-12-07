@@ -2,103 +2,134 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap');
-
 :root {
-  --background: #0a0e0d;
-  --foreground: #e0e0e0;
-  --accent: #00ff41;
-  --accent-dim: #00cc33;
-  --card-bg: rgba(0, 255, 65, 0.03);
-  --card-border: rgba(0, 255, 65, 0.15);
+  --sentinel-bg: #090D0C;
+  --sentinel-surface: #101715;
+  --sentinel-surface-2: #151F1B;
+  --sentinel-green: #064F3B;
+  --sentinel-emerald: #16A078;
+  --sentinel-lime: #B7F36B;
+  --sentinel-text: #E9F1EC;
+  --sentinel-muted: #8C9B91;
+  --sentinel-dim: #5C6B62;
+  --sentinel-border: #26332C;
 }
 
-* {
+html {
   scroll-behavior: smooth;
+  background-color: var(--sentinel-bg);
+  color: var(--sentinel-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  color: var(--foreground);
-  background: var(--background);
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--sentinel-bg);
+  color: var(--sentinel-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: var(--accent);
-  color: #000;
+  background: rgba(183, 243, 107, 0.22);
+  color: #E9F1EC;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Technical grid background */
+.sentinel-grid {
+  background-image:
+    linear-gradient(to right, rgba(38, 51, 44, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 51, 44, 0.28) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+/* Structural surface panel */
+.sentinel-panel {
+  background-color: var(--sentinel-surface);
+  border: 1px solid var(--sentinel-border);
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
+.sentinel-panel-elevated {
+  background-color: var(--sentinel-surface-2);
+  border: 1px solid var(--sentinel-border);
+}
+
+/* Corner registration ticks for key technical frames */
+.corner-ticks {
+  position: relative;
+}
+.corner-ticks::before,
+.corner-ticks::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+.corner-ticks::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--sentinel-emerald);
+  border-left: 1px solid var(--sentinel-emerald);
+}
+.corner-ticks::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid var(--sentinel-emerald);
+  border-right: 1px solid var(--sentinel-emerald);
+}
+
+/* Scroll reveal transition */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-@keyframes glow {
-  0%, 100% { text-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent); }
-  50% { text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent); }
-}
-
-.animate-blink {
-  animation: blink 1s step-end infinite;
-}
-
-.animate-glow {
-  animation: glow 2s ease-in-out infinite;
-}
-
-.fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
-}
-
-.glass-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  backdrop-filter: blur(8px);
-}
-
-.glass-card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 20px rgba(0, 255, 65, 0.05);
-}
-
-.section-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: 0.2;
-}
-
-/* Scrollbar */
+/* Subtle custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: var(--sentinel-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--accent-dim);
-  border-radius: 3px;
+  background: #26332C;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #16A078;
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 1px solid var(--sentinel-lime);
+  outline-offset: 2px;
 }

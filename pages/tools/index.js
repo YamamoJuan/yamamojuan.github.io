@@ -1,48 +1,43 @@
 import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faWrench } from '@fortawesome/free-solid-svg-icons';
 
 export default function ToolsPage() {
   return (
     <>
       <Head>
-        <title>Tools | YamamoJuan</title>
+        <title>Tools | Yamamo Juan</title>
+        <meta name="description" content="Utility workspace and developer tools by Yamamo Juan." />
       </Head>
 
-      <div className="min-h-screen flex flex-col items-center justify-center px-6">
-        <div className="max-w-md w-full text-center">
-          {/* Icon */}
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full border border-accent/20 bg-accent/5 mb-8">
-            <FontAwesomeIcon icon={faWrench} className="text-accent text-3xl" />
+      <div className="min-h-[82vh] flex flex-col items-center justify-center px-5 py-20 sentinel-grid">
+        <div className="max-w-lg w-full sentinel-panel corner-ticks p-7 sm:p-8 bg-sentinel-surface">
+          <div className="flex items-center justify-between pb-4 mb-6 border-b border-sentinel-border font-mono text-[11px] uppercase tracking-widest">
+            <span className="text-sentinel-emerald">MODULE // TOOLS</span>
+            <span className="text-sentinel-lime">STAGING</span>
           </div>
 
-          {/* Title */}
-          <h1 className="text-3xl md:text-4xl font-mono font-bold text-white mb-4">
-            Tools
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-sentinel-text mb-3">
+            Developer &amp; Security Utilities
           </h1>
 
-          {/* Coming soon message */}
-          <div className="glass-card p-6 mb-8">
-            <p className="font-mono text-accent text-sm mb-2">
-              <span className="text-accent/40">$</span> status --check tools
-            </p>
-            <p className="text-xl font-mono text-accent animate-glow">
-              Available Soon
-            </p>
-            <p className="text-gray-500 text-sm mt-4 leading-relaxed">
-              Tool-tool keren sedang disiapkan. Stay tuned!
-            </p>
+          <p className="text-sm text-sentinel-muted leading-relaxed mb-6">
+            Browser-based utilities and small technical instruments are currently being prepared for this workspace.
+          </p>
+
+          <div className="p-4 bg-sentinel-bg border border-sentinel-border font-mono text-xs text-sentinel-muted mb-7 space-y-1.5">
+            <div>
+              <span className="text-sentinel-emerald">$</span> status --module tools
+            </div>
+            <div className="text-sentinel-lime">STATUS: AVAILABLE SOON</div>
           </div>
 
-          {/* Back to home */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-mono text-sm text-gray-500 hover:text-accent transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-sentinel-text hover:text-sentinel-lime border border-sentinel-border px-4 py-2.5 bg-sentinel-surface-2 transition-colors"
           >
-            <FontAwesomeIcon icon={faArrowLeft} />
-            back to home
+            <span aria-hidden="true">←</span>
+            <span>Return to Portfolio</span>
           </Link>
         </div>
       </div>

@@ -1,65 +1,104 @@
-import React from 'react';
-
-const skillCategories = [
-  {
-    title: 'Security Tools',
-    skills: [
-      { name: 'Wireshark', level: 20 },
-      { name: 'Nmap', level: 15 },
-      { name: 'Burp Suite', level: 15 },
-      { name: 'Metasploit', level: 10 },
-    ],
-  },
-  {
-    title: 'Programming',
-    skills: [
-      { name: 'Golang', level: 60 },
-      { name: 'Python', level: 55 },
-      { name: 'JavaScript', level: 50 },
-      { name: 'Bash', level: 45 },
-    ],
-  },
-  {
-    title: 'Systems & Networks',
-    skills: [
-      { name: 'Linux', level: 60 },
-      { name: 'Networking', level: 45 },
-      { name: 'Git', level: 50 },
-      { name: 'Next.js', level: 45 },
-    ],
-  },
-];
+import React, { useState } from 'react';
+import { SKILL_CATEGORIES } from '@/data/portfolio';
+import SectionHeader, { useReveal } from '@/components/SectionHeader';
 
 export default function Skills() {
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const { ref, visible } = useReveal();
+
+  const visibleCategories =
+    selectedCategory === 'all'
+      ? SKILL_CATEGORIES
+      : SKILL_CATEGORIES.filter((c) => c.id === selectedCategory);
+
   return (
-    <section id="skills" className="py-24 px-6">
-      <div className="max-w-4xl mx-auto">
-        {/* Section header */}
-        <div className="flex items-center gap-3 mb-12">
-          <span className="font-mono text-accent text-sm">02.</span>
-          <h2 className="text-2xl md:text-3xl font-mono font-bold text-white">Skills</h2>
-          <div className="flex-1 h-px bg-accent/10 ml-4" />
+    <section id="arsenal" className="py-20 md:py-28 px-5 sm:px-6 border-b border-sentinel-border">
+      <div
+        ref={ref}
+        className={`max-w-6xl mx-auto reveal ${visible ? 'is-visible' : ''}`}
+      >
+        <SectionHeader
+          index="02"
+          title="TECHNICAL ARSENAL"
+          subtitle="Verified languages, frameworks, and technical domains used across real projects and ongoing study."
+        />
+
+        {/* Category Filter Tabs */}
+        <div
+          className="flex flex-wrap gap-2 mb-8"
+          role="tablist"
+          aria-label="Filter technical skills by category"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedCategory === 'all'}
+            onClick={() => setSelectedCategory('all')}
+            className={`px-3.5 py-2 font-mono text-[11px] tracking-[0.14em] uppercase border transition-colors ${
+              selectedCategory === 'all'
+                ? 'bg-sentinel-green/40 border-sentinel-lime text-sentinel-lime'
+                : 'bg-sentinel-surface border-sentinel-border text-sentinel-muted hover:text-sentinel-text hover:border-sentinel-emerald'
+            }`}
+          >
+            ALL DOMAINS ({SKILL_CATEGORIES.length})
+          </button>
+          {SKILL_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={selectedCategory === cat.id}
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`px-3.5 py-2 font-mono text-[11px] tracking-[0.14em] uppercase border transition-colors ${
+                selectedCategory === cat.id
+                  ? 'bg-sentinel-green/40 border-sentinel-lime text-sentinel-lime'
+                  : 'bg-sentinel-surface border-sentinel-border text-sentinel-muted hover:text-sentinel-text hover:border-sentinel-emerald'
+              }`}
+            >
+              {cat.title}
+            </button>
+          ))}
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {skillCategories.map((category) => (
-            <div key={category.title}>
-              <h3 className="font-mono text-accent text-sm mb-6">
-                <span className="text-accent/40">#</span> {category.title}
-              </h3>
-              <div className="space-y-4">
-                {category.skills.map((skill) => (
-                  <div key={skill.name}>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-sm text-gray-300 font-mono">{skill.name}</span>
-                      <span className="text-xs text-gray-600 font-mono">{skill.level}%</span>
-                    </div>
-                    <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-accent/60 rounded-full transition-all duration-1000"
-                        style={{ width: `${skill.level}%` }}
+        {/* Structured Technical Inventory */}
+        <div className="space-y-4">
+          {visibleCategories.map((category) => (
+            <div
+              key={category.id}
+              className="sentinel-panel overflow-hidden transition-colors hover:border-sentinel-emerald/60"
+            >
+              <div className="px-5 py-3.5 border-b border-sentinel-border bg-sentinel-surface-2/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-[10px] tracking-widest px-2 py-0.5 bg-sentinel-bg border border-sentinel-border text-sentinel-emerald">
+                    {category.code}
+                  </span>
+                  <h3 className="font-mono text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-sentinel-text">
+                    {category.title}
+                  </h3>
+                </div>
+                <p className="text-xs text-sentinel-muted">
+                  {category.summary}
+                </p>
+              </div>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-sentinel-border">
+                {category.items.map((item) => (
+                  <div
+                    key={item.name}
+                    className="p-4 sm:p-5 group hover:bg-sentinel-surface-2/50 transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="font-mono text-sm font-medium text-sentinel-text group-hover:text-sentinel-lime transition-colors">
+                        {item.name}
+                      </span>
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-sentinel-border group-hover:bg-sentinel-emerald transition-colors shrink-0"
+                        aria-hidden="true"
                       />
                     </div>
+                    <p className="text-xs text-sentinel-muted leading-relaxed">
+                      {item.context}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -67,9 +106,8 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* Note */}
-        <p className="text-center text-gray-600 text-xs font-mono mt-10">
-          <span className="text-accent/40">*</span> Skill levels are self-assessed and continuously improving.
+        <p className="font-mono text-[11px] text-sentinel-dim mt-6">
+          // Inventory reflects technologies actively applied in public repositories and coursework—continuously expanding through hands-on engineering.
         </p>
       </div>
     </section>

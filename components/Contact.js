@@ -1,66 +1,141 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { OPERATOR } from '@/data/portfolio';
+import SectionHeader, { useReveal } from '@/components/SectionHeader';
+
+const CHANNELS = [
+  {
+    code: 'CH-01',
+    label: 'Direct Email',
+    handle: OPERATOR.email,
+    href: OPERATOR.links.email,
+    external: false,
+    note: 'Best for internships, project collaborations, and technical inquiries.',
+  },
+  {
+    code: 'CH-02',
+    label: 'GitHub',
+    handle: 'github.com/YamamoJuan',
+    href: OPERATOR.links.github,
+    external: true,
+    note: 'Source code, repositories, and engineering experiments.',
+  },
+  {
+    code: 'CH-03',
+    label: 'LinkedIn',
+    handle: 'linkedin.com/in/yamamo-juan',
+    href: OPERATOR.links.linkedin,
+    external: true,
+    note: 'Academic background, experience, and professional network.',
+  },
+  {
+    code: 'CH-04',
+    label: 'Instagram',
+    handle: '@yamamojuan',
+    href: OPERATOR.links.instagram,
+    external: true,
+    note: 'General updates and direct messages.',
+  },
+];
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+  const { ref, visible } = useReveal();
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(OPERATOR.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback if clipboard API unavailable
+      window.location.href = OPERATOR.links.email;
+    }
+  };
+
   return (
-    <section id="contact" className="py-24 px-6">
-      <div className="max-w-2xl mx-auto text-center">
-        {/* Section header */}
-        <div className="flex items-center gap-3 mb-8 justify-center">
-          <span className="font-mono text-accent text-sm">04.</span>
-          <h2 className="text-2xl md:text-3xl font-mono font-bold text-white">Contact</h2>
-        </div>
+    <section id="contact" className="py-20 md:py-28 px-5 sm:px-6">
+      <div
+        ref={ref}
+        className={`max-w-6xl mx-auto reveal ${visible ? 'is-visible' : ''}`}
+      >
+        <SectionHeader
+          index="06"
+          title="ESTABLISH CONNECTION"
+          subtitle="Open to internship opportunities, engineering collaborations, and technical discussions."
+        />
 
-        <p className="text-gray-400 mb-10 leading-relaxed">
-          punya pertanyaan, kolaborasi, atau cuma mau say hi? feel free to reach out.
-          saya selalu terbuka untuk diskusi seputar cybersecurity.
-        </p>
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left CTA Editorial Block */}
+          <div className="lg:col-span-5">
+            <div className="sentinel-panel corner-ticks p-6 sm:p-7">
+              <div className="font-mono text-[10px] tracking-[0.16em] text-sentinel-emerald uppercase mb-4">
+                CHANNEL STATUS // OPEN
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-sentinel-text leading-tight mb-4">
+                Have something interesting to build?
+              </h3>
+              <p className="text-sm text-sentinel-muted leading-relaxed mb-7">
+                Whether it is a backend service, an applied AI workflow, a security-focused tool, or an internship opportunity—feel free to reach out through any verified channel.
+              </p>
 
-        <div className="flex justify-center gap-6">
-          {/* GitHub */}
-          <a
-            href="https://github.com/YamamoJuan"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-card p-4 text-gray-400 hover:text-accent hover:border-accent/30 transition-all"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-          </a>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={OPERATOR.links.email}
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-sentinel-green hover:bg-sentinel-emerald text-sentinel-text font-mono text-xs tracking-[0.14em] uppercase border border-sentinel-emerald/60 transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  <span>INITIATE CONTACT</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
 
-          {/* Instagram */}
-          <a
-            href="https://instagram.com/yamamojuan"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-card p-4 text-gray-400 hover:text-accent hover:border-accent/30 transition-all"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-          </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-2 px-4 py-3 bg-sentinel-surface-2 hover:bg-sentinel-bg text-sentinel-muted hover:text-sentinel-lime font-mono text-xs tracking-[0.1em] uppercase border border-sentinel-border transition-colors"
+                >
+                  {copied ? 'EMAIL COPIED ✓' : 'COPY EMAIL'}
+                </button>
+              </div>
+            </div>
+          </div>
 
-          {/* LinkedIn */}
-          <a
-            href="https://www.linkedin.com/in/yamamo-juan/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-card p-4 text-gray-400 hover:text-accent hover:border-accent/30 transition-all"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-          </a>
+          {/* Right Verified Channels Grid */}
+          <div className="lg:col-span-7">
+            <div className="sentinel-panel divide-y divide-sentinel-border">
+              {CHANNELS.map((ch) => (
+                <a
+                  key={ch.code}
+                  href={ch.href}
+                  target={ch.external ? '_blank' : undefined}
+                  rel={ch.external ? 'noopener noreferrer' : undefined}
+                  className="group p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-sentinel-surface-2/50 transition-colors"
+                >
+                  <div>
+                    <div className="flex items-center gap-2.5 mb-1">
+                      <span className="font-mono text-[10px] text-sentinel-dim">
+                        {ch.code}
+                      </span>
+                      <span className="font-mono text-xs uppercase tracking-wider text-sentinel-emerald">
+                        {ch.label}
+                      </span>
+                    </div>
+                    <div className="font-mono text-sm sm:text-base text-sentinel-text group-hover:text-sentinel-lime transition-colors">
+                      {ch.handle}
+                    </div>
+                    <p className="text-xs text-sentinel-muted mt-1">
+                      {ch.note}
+                    </p>
+                  </div>
 
-          {/* Gmail */}
-          <a
-            href="mailto:yamamojuan@gmail.com"
-            className="glass-card p-4 text-gray-400 hover:text-accent hover:border-accent/30 transition-all"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
-            </svg>
-          </a>
+                  <span
+                    className="font-mono text-xs text-sentinel-dim group-hover:text-sentinel-lime transition-colors shrink-0"
+                    aria-hidden="true"
+                  >
+                    CONNECT ↗
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
